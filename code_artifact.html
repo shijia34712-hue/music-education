@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音樂教育理論與國高中課綱完全攻略｜備考音樂教育系／所指南</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            paper: '#FFFFFF',
+            slateInk: '#1E293B',
+            slateMuted: '#475569',
+            amberAccent: '#B45309',
+            amberSoft: '#FEF3C7',
+            roseAccent: '#BE123C',
+            roseSoft: '#FFE4E6',
+            lineWarm: '#E7E2D9',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: 'Noto Sans TC', system-ui, sans-serif;
+    }
+    .font-serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EDE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .nav-link.active {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-left: 3px solid #B45309;
+      font-weight: 600;
+    }
+    .search-hidden {
+      display: none !important;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-lineWarm px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-8 h-8 rounded-lg bg-slateInk text-amber-300 flex items-center justify-center font-serif-title font-bold text-sm">樂</span>
+      <div>
+        <h1 class="font-serif-title font-bold text-slateInk text-sm leading-tight">音樂教育完全攻略</h1>
+        <p class="text-[11px] text-slateMuted">備考音樂教育系／所指南</p>
+      </div>
+    </div>
+    <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg border border-lineWarm bg-white text-slateInk hover:bg-amber-50 transition" aria-label="開啟導覽選單">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobileDrawerOverlay" class="lg:hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden">
+    <aside class="w-72 max-w-[85vw] h-full bg-ivory border-r border-lineWarm p-5 overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <span class="font-serif-title font-bold text-lg text-slateInk">章節導覽</span>
+        <button id="closeMobileMenuBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 text-slateMuted" aria-label="關閉選單">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mb-4">
+        <input type="text" class="globalSearchInput w-full px-3 py-2 text-sm rounded-lg border border-lineWarm bg-white focus:outline-none focus:ring-2 focus:ring-amberAccent/40" placeholder="搜尋理論、學者、課綱..." />
+      </div>
+      <nav class="space-y-1 text-sm" id="mobileNavLinks">
+        <a href="#sec-philosophy" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">1. 音樂教育哲學與理論</a>
+        <a href="#sec-psychology" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">2. 音樂學習心理學與認知</a>
+        <a href="#sec-methods" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">3. 國際四大經典教學法</a>
+        <a href="#sec-curriculum" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">4. 台灣 108 課綱全解析</a>
+        <a href="#sec-exam" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">5. 備考清單與口試攻略</a>
+        <a href="#sec-quiz" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">6. 互動式自我測驗</a>
+      </nav>
+    </aside>
+  </div>
+
+  <!-- Main Layout Wrapper -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Desktop Fixed Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 xl:w-80 lg:sticky lg:top-0 lg:h-screen border-r border-lineWarm bg-ivory/80 px-6 py-7 overflow-y-auto shrink-0">
+      <div class="mb-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-slateInk text-amber-300 flex items-center justify-center font-serif-title font-bold text-lg shadow-sm">
+            樂
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold tracking-wider text-amberAccent uppercase">Music Education Study Guide</p>
+            <h1 class="font-serif-title font-bold text-slateInk text-base leading-snug">音樂教育完全攻略</h1>
+          </div>
+        </div>
+        <p class="text-xs text-slateMuted leading-relaxed">
+          專為報考音樂教育系／所整理的深度筆記，涵蓋哲學、心理學、四大教學法、108 課綱與口試實戰。
+        </p>
+      </div>
+
+      <!-- Search Box -->
+      <div class="mb-5 relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input type="text" id="desktopSearch" class="globalSearchInput w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-lineWarm bg-white focus:outline-none focus:ring-2 focus:ring-amberAccent/30 focus:border-amberAccent transition" placeholder="搜尋關鍵字（如 Audiation）" />
+        <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs" title="清除搜尋">✕</button>
+      </div>
+      <div id="searchStatus" class="hidden mb-4 text-xs text-amberAccent bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></div>
+
+      <!-- Navigation Links -->
+      <nav class="space-y-1 text-sm flex-1" id="desktopNavLinks">
+        <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">六大核心模組</p>
+        <a href="#sec-philosophy" class="nav-link active block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">
+          <span class="text-amberAccent font-semibold mr-1.5">01</span> 音樂教育哲學與理論
+        </a>
+        <a href="#sec-psychology" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">
+          <span class="text-amberAccent font-semibold mr-1.5">02</span> 音樂學習心理學與認知
+        </a>
+        <a href="#sec-methods" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">
+          <span class="text-amberAccent font-semibold mr-1.5">03</span> 國際四大經典教學法
+        </a>
+        <a href="#sec-curriculum" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">
+          <span class="text-amberAccent font-semibold mr-1.5">04</span> 台灣 108 課綱全解析
+        </a>
+        <a href="#sec-exam" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">
+          <span class="text-amberAccent font-semibold mr-1.5">05</span> 備考清單與口試攻略
+        </a>
+        <a href="#sec-quiz" class="nav-link block px-3 py-2.5 rounded-lg text-slateInk hover:bg-amber-50/70 transition">
+          <span class="text-amberAccent font-semibold mr-1.5">06</span> 互動式自我測驗
+        </a>
+      </nav>
+
+      <!-- Mini Study Progress Card -->
+      <div class="mt-6 pt-5 border-t border-lineWarm">
+        <div class="bg-white border border-lineWarm rounded-xl p-4 shadow-xs">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-slateInk">複習檢核進度</span>
+            <span id="sidebarProgressText" class="text-xs font-bold text-amberAccent">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="sidebarProgressBar" class="h-full bg-amberAccent rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <p class="text-[11px] text-slateMuted mt-2">於第 05 章節勾選觀念即可即時追蹤</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-12 space-y-16">
+
+      <!-- Hero Banner -->
+      <section class="relative overflow-hidden rounded-3xl bg-slateInk text-white p-7 sm:p-10 lg:p-12 shadow-lg">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-rose-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs font-medium mb-4">
+            備考音樂教育系／所 ‧ 完整學術筆記
+          </span>
+          <h2 class="font-serif-title text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-4">
+            音樂教育理論與國高中課綱完全攻略
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            從「為什麼教音樂（哲學）」、「人怎麼學音樂（心理學）」、「怎麼教音樂（四大教學法）」，到台灣現行「108 課綱第四與第五學習階段」實務與口試準備，一站式建立紮實的學術脈絡。
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#sec-philosophy" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold transition shadow-sm">
+              開始研讀理論
+            </a>
+            <a href="#sec-curriculum" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-medium transition">
+              直達 108 課綱解析
+            </a>
+            <a href="#sec-quiz" class="px-5 py-2.5 rounded-xl bg-roseAccent/90 hover:bg-roseAccent text-white text-sm font-medium transition">
+              測驗 10 題實力
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1: Philosophy & Core Theories -->
+      <section id="sec-philosophy" class="searchable-section scroll-mt-20 space-y-6">
+        <div class="border-b border-lineWarm pb-4">
+          <p class="text-xs font-bold tracking-widest text-amberAccent uppercase mb-1">Module 01 ‧ Philosophy</p>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slateInk">音樂教育哲學與核心理論</h2>
+          <p class="text-sm text-slateMuted mt-1">理解當代音樂教育「為何而教」的兩大典範轉移，是筆試申論與口試展現學術深度的關鍵。</p>
+        </div>
+
+        <!-- Two Core Paradigms -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Reimer -->
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs hover:shadow-md transition">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-amberSoft text-amberAccent mb-2">典範一 ‧ 1970s–1980s 主流</span>
+                <h3 class="font-serif-title text-xl font-bold text-slateInk">美感音樂教育（Aesthetic Education）</h3>
+              </div>
+              <span class="text-xs font-medium text-slateMuted bg-slate-100 px-2.5 py-1 rounded-lg shrink-0">Bennett Reimer</span>
+            </div>
+            <p class="text-sm text-slateMuted leading-relaxed mb-4">
+              代表著作《音樂教育哲學》（<em>A Philosophy of Music Education</em>）。主張音樂教育的核心價值在於**「為藝術而藝術」**，不應只是把音樂當成德智體群的附屬工具（非功利主義）。
+            </p>
+            <ul class="space-y-2 text-sm text-slateInk">
+              <li class="flex gap-2"><span class="text-amberAccent font-bold">•</span><span><strong>絕對表現論（Absolute Expressionism）：</strong>音樂的意義與情感內蘊於「聲音形式結構」之中，學習者需透過聆聽、感知與分析來體會美感。</span></li>
+              <li class="flex gap-2"><span class="text-amberAccent font-bold">•</span><span><strong>核心目標：</strong>培養學生的「美感敏感度（Aesthetic Sensitivity）」，使每個人都能成為敏銳的音樂聆聽者與體驗者。</span></li>
+              <li class="flex gap-2"><span class="text-amberAccent font-bold">•</span><span><strong>侷限與反思：</strong>常被批評過於偏重西方古典藝術音樂的「作品本位」與靜態聆聽，較忽略流行音樂、世界音樂與實際表演的社會文化脈絡。</span></li>
+            </ul>
+          </article>
+
+          <!-- Elliott -->
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs hover:shadow-md transition">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-roseSoft text-roseAccent mb-2">典範二 ‧ 1995 後當代主流</span>
+                <h3 class="font-serif-title text-xl font-bold text-slateInk">實踐音樂教育（Praxial Music Education）</h3>
+              </div>
+              <span class="text-xs font-medium text-slateMuted bg-slate-100 px-2.5 py-1 rounded-lg shrink-0">David Elliott</span>
+            </div>
+            <p class="text-sm text-slateMuted leading-relaxed mb-4">
+              代表著作《音樂問題》（<em>Music Matters</em>）。反駁將音樂視為靜態「物件（Work）」，主張音樂是一種人類的**「行動（Doing / Musicking）」**，存在於多元的社會與文化脈絡中。
+            </p>
+            <div class="mb-3">
+              <p class="text-xs font-bold text-slateInk mb-2">音樂素養（Musicianship）五大知識面向：</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-ivory border border-lineWarm rounded-lg px-3 py-2"><strong>1. 程序性（Procedural）：</strong>會演奏、演唱與創作的實作能力</div>
+                <div class="bg-ivory border border-lineWarm rounded-lg px-3 py-2"><strong>2. 形式性（Formal）：</strong>樂理、曲式與音樂語法知識</div>
+                <div class="bg-ivory border border-lineWarm rounded-lg px-3 py-2"><strong>3. 非正式（Informal）：</strong>在實踐中累積的直覺判斷與品味</div>
+                <div class="bg-ivory border border-lineWarm rounded-lg px-3 py-2"><strong>4. 印象性（Impressionistic）：</strong>對音樂張力與情感的直覺感受</div>
+                <div class="bg-ivory border border-lineWarm rounded-lg px-3 py-2 sm:col-span-2"><strong>5. 監控性（Supervisory）：</strong>自我評估、反思與調整練習的後設認知能力</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Comparison Table: Aesthetic vs Praxial -->
+        <div class="searchable-card bg-white border border-lineWarm rounded-2xl overflow-hidden shadow-xs">
+          <div class="bg-slateInk text-white px-6 py-3.5 flex items-center justify-between">
+            <h3 class="font-serif-title font-bold text-base">歷年考題最愛：美感教育 vs. 實踐教育 完整比較表</h3>
+            <span class="text-xs text-amber-300 font-medium">必考重點</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-ivory border-b border-lineWarm text-slateInk">
+                  <th class="px-5 py-3.5 font-semibold w-1/5">比較面向</th>
+                  <th class="px-5 py-3.5 font-semibold w-2/5 text-amberAccent">美感音樂教育（Reimer）</th>
+                  <th class="px-5 py-3.5 font-semibold w-2/5 text-roseAccent">實踐音樂教育（Elliott）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-lineWarm">
+                <tr class="hover:bg-ivory/60 transition">
+                  <td class="px-5 py-3.5 font-semibold text-slateInk">音樂本質觀</td>
+                  <td class="px-5 py-3.5 text-slateMuted">音樂是靜態的「藝術作品（Work）」，蘊含內在形式與情感。</td>
+                  <td class="px-5 py-3.5 text-slateMuted">音樂是動態的「社會實踐與行動（Musicking）」，包含演奏者、聆聽者與文化脈絡。</td>
+                </tr>
+                <tr class="hover:bg-ivory/60 transition">
+                  <td class="px-5 py-3.5 font-semibold text-slateInk">教學目標</td>
+                  <td class="px-5 py-3.5 text-slateMuted">培養美感體驗與感受力，達成自我成長與審美滿足。</td>
+                  <td class="px-5 py-3.5 text-slateMuted">透過解決真實音樂挑戰（演奏、即興、作曲），發展全面的音樂素養（Musicianship）與自我實現。</td>
+                </tr>
+                <tr class="hover:bg-ivory/60 transition">
+                  <td class="px-5 py-3.5 font-semibold text-slateInk">課程設計</td>
+                  <td class="px-5 py-3.5 text-slateMuted">常以「音樂元素（旋律、節奏、和聲、曲式）」為架構，選取經典名曲進行欣賞與分析。</td>
+                  <td class="px-5 py-3.5 text-slateMuted">以「音樂實踐活動」為核心，建立多元文化樂團／工作坊，涵蓋古典、爵士、流行與世界音樂。</td>
+                </tr>
+                <tr class="hover:bg-ivory/60 transition">
+                  <td class="px-5 py-3.5 font-semibold text-slateInk">教師角色</td>
+                  <td class="px-5 py-3.5 text-slateMuted">美感引導者與解說者，協助學生發現作品中的表現性特質。</td>
+                  <td class="px-5 py-3.5 text-slateMuted">教練（Coach）、示範者與音樂社群的共同參與者，設計合適難度的實作任務。</td>
+                </tr>
+                <tr class="hover:bg-ivory/60 transition">
+                  <td class="px-5 py-3.5 font-semibold text-slateInk">評量方式</td>
+                  <td class="px-5 py-3.5 text-slateMuted">偏重對音樂元素的認知理解、曲式辨識與美感感受的書面/口頭回饋。</td>
+                  <td class="px-5 py-3.5 text-slateMuted">真實性評量（Authentic Assessment），觀察學生在排練、演出、創作與自我反思中的表現。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CM & Swanwick C(L)A(S)P -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-2">綜合音樂感（Comprehensive Musicianship, CM）</h3>
+            <p class="text-sm text-slateMuted leading-relaxed mb-3">
+              起源於 1960 年代美國「當代音樂計畫（CMP）」，反對將樂理、音樂史、視唱聽寫與演奏拆分成互不相干的科目。主張在每一堂課（包含樂團排練）中，都應同時整合三大面向：
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-ivory border border-lineWarm text-xs font-semibold text-slateInk">1. 演奏與表現（Performing）</span>
+              <span class="px-3 py-1.5 rounded-lg bg-ivory border border-lineWarm text-xs font-semibold text-slateInk">2. 創作與即興（Creating）</span>
+              <span class="px-3 py-1.5 rounded-lg bg-ivory border border-lineWarm text-xs font-semibold text-slateInk">3. 分析與聆聽（Analyzing / Listening）</span>
+            </div>
+          </article>
+
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-2">Keith Swanwick 的 C(L)A(S)P 模式</h3>
+            <p class="text-sm text-slateMuted leading-relaxed mb-3">
+              英國學者 Swanwick 提出音樂課程應平衡**直接音樂參與（C, A, P）**與**輔助支援參數（L, S）**，括號代表 L 與 S 是用來支持核心活動，而非取代核心：
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-amberSoft/70 border border-amber-200"><strong class="text-amberAccent">C</strong>omposition 創作</div>
+              <div class="p-2.5 rounded-lg bg-amberSoft/70 border border-amber-200"><strong class="text-amberAccent">A</strong>udition 聆聽欣賞</div>
+              <div class="p-2.5 rounded-lg bg-amberSoft/70 border border-amber-200"><strong class="text-amberAccent">P</strong>erformance 演奏</div>
+              <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200"><strong class="text-slateInk">(L)</strong>iterature 音樂文獻史</div>
+              <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200"><strong class="text-slateInk">(S)</strong>kill 技巧與讀譜</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODULE 2: Psychology & Cognitive Development -->
+      <section id="sec-psychology" class="searchable-section scroll-mt-20 space-y-6">
+        <div class="border-b border-lineWarm pb-4">
+          <p class="text-xs font-bold tracking-widest text-amberAccent uppercase mb-1">Module 02 ‧ Psychology</p>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slateInk">音樂學習心理學與認知發展</h2>
+          <p class="text-sm text-slateMuted mt-1">了解不同年齡層學習者的心智運作模式，才能設計符合發展階段的課程與鷹架。</p>
+        </div>
+
+        <!-- Piaget -->
+        <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+          <h3 class="font-serif-title text-xl font-bold text-slateInk mb-4">1. Piaget（皮亞傑）認知發展階段與音樂能力對應</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <span class="text-xs font-bold text-amberAccent">0–2 歲</span>
+              <h4 class="font-bold text-slateInk mt-1 mb-2">感覺動作期</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">透過聽覺與身體動作探索聲音（搖鈴、拍打），建立對音色、音量與穩定脈動（Steady Beat）的初步感知。</p>
+            </div>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <span class="text-xs font-bold text-amberAccent">2–7 歲</span>
+              <h4 class="font-bold text-slateInk mt-1 mb-2">前運思期</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">具象思維與直覺為主，尚不具備「音樂守恆概念（Conservation）」（例如速度變快時，常誤以為拍子數或音高改變）。</p>
+            </div>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <span class="text-xs font-bold text-amberAccent">7–11 歲</span>
+              <h4 class="font-bold text-slateInk mt-1 mb-2">具體運思期</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">發展出音樂守恆概念，能辨識旋律移調不變、理解簡單節奏時值比例、二部輪唱與基本曲式（如 ABA）。</p>
+            </div>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <span class="text-xs font-bold text-amberAccent">11 歲以上（國高中）</span>
+              <h4 class="font-bold text-slateInk mt-1 mb-2">形式運思期</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">具備抽象推理與假設演繹能力，能進行和聲分析、大型曲式（奏鳴曲式）、歷史脈絡批判思考與複雜音樂創作。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bruner & Vygotsky -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-2">2. Bruner（布魯納）表徵系統與螺旋式課程</h3>
+            <p class="text-sm text-slateMuted leading-relaxed mb-4">
+              主張任何概念都能以適當的方式教給任何年齡的孩子，核心在於「螺旋式課程（Spiral Curriculum）」——重要概念（如拍子、曲式、調性）由簡入深、反覆出現並逐步提高抽象度。
+            </p>
+            <div class="space-y-2 text-sm">
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-ivory border border-lineWarm">
+                <span class="w-6 h-6 rounded-full bg-amberAccent text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <div><strong>動作表徵（Enactive）：</strong>用身體拍手、踏步或實際拉奏感受長短快慢。</div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-ivory border border-lineWarm">
+                <span class="w-6 h-6 rounded-full bg-amberAccent text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <div><strong>圖像表徵（Iconic）：</strong>使用長短線條、圖形譜（Graphic Notation）表示音高起伏與節奏。</div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-ivory border border-lineWarm">
+                <span class="w-6 h-6 rounded-full bg-amberAccent text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <div><strong>符號表徵（Symbolic）：</strong>正式使用五線譜、音符時值、調號與音樂術語。</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-2">3. Vygotsky（維高斯基）ZPD 與鷹架理論</h3>
+            <p class="text-sm text-slateMuted leading-relaxed mb-4">
+              強調社會互動與文化工具在學習中的關鍵角色，認為教學應該走在發展的前面。
+            </p>
+            <ul class="space-y-3 text-sm text-slateInk">
+              <li class="p-3 rounded-xl bg-ivory border border-lineWarm">
+                <strong class="text-amberAccent block mb-1">近側發展區（Zone of Proximal Development, ZPD）</strong>
+                <span class="text-slateMuted">學生「目前獨立能做到的程度」與「在教師或同儕協助下能達成的程度」之間的距離。</span>
+              </li>
+              <li class="p-3 rounded-xl bg-ivory border border-lineWarm">
+                <strong class="text-amberAccent block mb-1">鷹架理論（Scaffolding）實務應用</strong>
+                <span class="text-slateMuted">在<strong>合唱教學</strong>中，先由教師範唱或分聲部練唱，再搭配鋼琴低音量輔助，最後撤除協助讓學生清唱；在<strong>個別器樂課</strong>中，則透過分段練習、慢速節拍器與口頭提問逐步建立獨立詮釋力。</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Edwin Gordon MLT -->
+        <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-serif-title text-xl font-bold text-slateInk">4. Edwin Gordon 的「音樂學習理論（MLT）」</h3>
+            <span class="px-3 py-1 rounded-full bg-roseSoft text-roseAccent text-xs font-bold">音樂教育系所必考</span>
+          </div>
+          <div class="bg-slateInk text-white rounded-xl p-4 sm:p-5 mb-5">
+            <p class="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-1">核心靈魂概念</p>
+            <h4 class="font-serif-title text-lg font-bold mb-1">Audiation（內在聽覺／聽想）</h4>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              當物理上沒有聲音存在時，大腦能夠**「聽見並理解」**音樂的意義（如同「思考」是語言的內化）。Gordon 強調：<strong>Sound before Sight（先聽、先唱，再看譜、寫譜）</strong>，如同學習母語的順序。
+            </p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-bold text-slateInk text-sm mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amberAccent"></span> 區辨學習（Discrimination Learning）五階段
+              </h4>
+              <ol class="space-y-2 text-xs sm:text-sm text-slateMuted">
+                <li class="flex gap-2"><span class="font-bold text-amberAccent shrink-0">1.</span><span><strong>聽唱／聽奏（Aural/Oral）：</strong>純粹透過模仿聆聽與歌唱建立音調與節奏型（Patterns）。</span></li>
+                <li class="flex gap-2"><span class="font-bold text-amberAccent shrink-0">2.</span><span><strong>語文聯想（Verbal Association）：</strong>為聽熟的音型賦予首調唱名或節奏語言標籤。</span></li>
+                <li class="flex gap-2"><span class="font-bold text-amberAccent shrink-0">3.</span><span><strong>部分綜合（Partial Synthesis）：</strong>能辨識一連串音型的調性或拍號脈絡。</span></li>
+                <li class="flex gap-2"><span class="font-bold text-amberAccent shrink-0">4.</span><span><strong>符號聯想（Symbolic Association）：</strong>將熟悉且會唱的音型與五線譜記譜連結（讀譜與寫譜）。</span></li>
+                <li class="flex gap-2"><span class="font-bold text-amberAccent shrink-0">5.</span><span><strong>綜合概括（Composite Synthesis）：</strong>在看譜的同時，大腦能聽想出完整的調性與拍號結構。</span></li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-slateInk text-sm mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-roseAccent"></span> 推論學習（Inference Learning）三階段
+              </h4>
+              <ol class="space-y-2 text-xs sm:text-sm text-slateMuted">
+                <li class="flex gap-2"><span class="font-bold text-roseAccent shrink-0">1.</span><span><strong>類化（Generalization）：</strong>面對「未學過的」新音型或新樂譜，能運用舊經驗自行聽想並唱出。</span></li>
+                <li class="flex gap-2"><span class="font-bold text-roseAccent shrink-0">2.</span><span><strong>創作／即興（Creativity / Improvisation）：</strong>自由產生並組織屬於自己的音樂語句。</span></li>
+                <li class="flex gap-2"><span class="font-bold text-roseAccent shrink-0">3.</span><span><strong>理論理解（Theoretical Understanding）：</strong>了解樂理背後的運作邏輯（如同學會說話後才學文法）。</span></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- MODULE 3: Four Classic Teaching Methods -->
+      <section id="sec-methods" class="searchable-section scroll-mt-20 space-y-6">
+        <div class="border-b border-lineWarm pb-4">
+          <p class="text-xs font-bold tracking-widest text-amberAccent uppercase mb-1">Module 03 ‧ Pedagogical Approaches</p>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slateInk">國際四大經典音樂教學法</h2>
+          <p class="text-sm text-slateMuted mt-1">除了掌握起源與核心元素，更要能舉出具體的「國中與高中課堂應用實例」。</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="methodFilterBtns">
+          <button type="button" data-filter="all" class="method-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slateInk text-white transition">顯示全部</button>
+          <button type="button" data-filter="dalcroze" class="method-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-lineWarm text-slateInk hover:bg-amber-50 transition">達克羅茲 Dalcroze</button>
+          <button type="button" data-filter="orff" class="method-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-lineWarm text-slateInk hover:bg-amber-50 transition">奧福 Orff</button>
+          <button type="button" data-filter="kodaly" class="method-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-lineWarm text-slateInk hover:bg-amber-50 transition">柯達伊 Kodály</button>
+          <button type="button" data-filter="suzuki" class="method-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-lineWarm text-slateInk hover:bg-amber-50 transition">鈴木 Suzuki</button>
+        </div>
+
+        <!-- 4 Method Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="methodsGrid">
+          <!-- Dalcroze -->
+          <article data-method="dalcroze" class="method-card searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif-title text-xl font-bold text-slateInk">達克羅茲（Dalcroze）</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-amberSoft text-amberAccent text-xs font-semibold">瑞士 ‧ 身體律動</span>
+            </div>
+            <p class="text-sm text-slateMuted mb-3">創始人：Émile Jaques-Dalcroze。主張「身體是第一個樂器」，透過三大支柱喚醒音樂感知：</p>
+            <ul class="text-sm text-slateInk space-y-1.5 mb-4">
+              <li><strong>1. 體態律動（Eurhythmics）：</strong>用步行、空間移動與肢體張力體驗節奏、力度、樂句與速度。</li>
+              <li><strong>2. 音感訓練（Solfège）：</strong>結合固定唱名與身體動作強化音準與和聲聽覺。</li>
+              <li><strong>3. 即興（Improvisation）：</strong>教師或學生以鋼琴／肢體即時對話，反應音樂變化。</li>
+            </ul>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-3.5 text-xs text-slateMuted">
+              <strong class="text-slateInk block mb-1">國高中課堂實例：</strong>
+              教授高中「印象樂派（德布西）」或「非對稱拍號（5/8、7/8）」時，先讓學生隨音樂在教室內走動、感受重拍與流動感，再回到譜面分析，避免枯燥講解。
+            </div>
+          </article>
+
+          <!-- Orff -->
+          <article data-method="orff" class="method-card searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif-title text-xl font-bold text-slateInk">奧福（Orff Schulwerk）</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-roseSoft text-roseAccent text-xs font-semibold">德國 ‧ 元素性音樂</span>
+            </div>
+            <p class="text-sm text-slateMuted mb-3">創始人：Carl Orff 與 Gunild Keetman。強調回歸**「元素性音樂（Elemental Music）」**，融合語言、動作、歌唱與器樂合奏。</p>
+            <ul class="text-sm text-slateInk space-y-1.5 mb-4">
+              <li><strong>核心素材：</strong>語言節奏、身體打擊（Body Percussion：拍腿、彈指、跺腳、拍手）。</li>
+              <li><strong>特色工具：</strong>奧福樂器（音條木琴／鐵琴，可拆音片方便即興）、無音高打擊樂器。</li>
+              <li><strong>常用手法：</strong>頑固伴奏（Ostinato）、輪奏與即時創作。</li>
+            </ul>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-3.5 text-xs text-slateMuted">
+              <strong class="text-slateInk block mb-1">國高中課堂實例：</strong>
+              國中變聲期不想開口唱歌時，可用「身體打擊」與「語言唸謠（如台灣閩南語/客語童謠）」設計多聲部頑固伴奏，迅速建立成就感與節奏合作。
+            </div>
+          </article>
+
+          <!-- Kodaly -->
+          <article data-method="kodaly" class="method-card searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif-title text-xl font-bold text-slateInk">柯達伊（Kodály Method）</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 text-xs font-semibold">匈牙利 ‧ 歌唱與民謠</span>
+            </div>
+            <p class="text-sm text-slateMuted mb-3">創始人：Zoltán Kodály。主張「音樂屬於每一個人」，而**人聲歌唱**是最天然且人人擁有的樂器。</p>
+            <ul class="text-sm text-slateInk space-y-1.5 mb-4">
+              <li><strong>核心工具：</strong>首調唱名法（Movable Do）、柯爾文手號（Curwen Hand Signs）、節奏語言（ta, ti-ti）。</li>
+              <li><strong>教材哲學：</strong>以**本土民謠**為「音樂母語」，並從五聲音階（do-re-mi-sol-la）切入，再逐步擴展。</li>
+              <li><strong>目標：</strong>建立高度嚴謹的內在聽覺與讀寫譜能力。</li>
+            </ul>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-3.5 text-xs text-slateMuted">
+              <strong class="text-slateInk block mb-1">國高中課堂實例：</strong>
+              在國中合唱暖身中，使用柯爾文手號帶領學生盲唱二部音程與和聲，訓練音準與聲部獨立性；並融入台灣原住民族或客家歌謠進行文化比較。
+            </div>
+          </article>
+
+          <!-- Suzuki -->
+          <article data-method="suzuki" class="method-card searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif-title text-xl font-bold text-slateInk">鈴木（Suzuki Method）</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-semibold">日本 ‧ 母語教學法</span>
+            </div>
+            <p class="text-sm text-slateMuted mb-3">創始人：鈴木鎮一（Shinichi Suzuki）。認為音樂才能非天生，而是環境培養的結果（Talent Education）。</p>
+            <ul class="text-sm text-slateInk space-y-1.5 mb-4">
+              <li><strong>關鍵原則：</strong>大量聆聽環境、模仿與反覆練習、家長高度參與陪練、正面鼓勵。</li>
+              <li><strong>學習順序：</strong>強調**「先技術與音色建立，後正式識譜」**。</li>
+              <li><strong>社群學習：</strong>結合個別課與團體合奏課，透過同儕刺激提升動機。</li>
+            </ul>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-3.5 text-xs text-slateMuted">
+              <strong class="text-slateInk block mb-1">國高中課堂實例：</strong>
+              在社團（弦樂團、管樂團）或初學烏克麗麗／吉他課程中，可借鏡其「先聽熟旋律並能正確運弓/按弦，再看譜演奏」的步驟，減少認知負荷。
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODULE 4: Taiwan 108 Curriculum -->
+      <section id="sec-curriculum" class="searchable-section scroll-mt-20 space-y-6">
+        <div class="border-b border-lineWarm pb-4">
+          <p class="text-xs font-bold tracking-widest text-amberAccent uppercase mb-1">Module 04 ‧ Taiwan 108 Curriculum</p>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slateInk">台灣 108 課綱：國中至高中音樂教育全解析</h2>
+          <p class="text-sm text-slateMuted mt-1">報考國內音樂教育系／所，必須清楚十二年國教「素養導向」如何落實在第四（國中）與第五（高中）學習階段。</p>
+        </div>
+
+        <!-- Core Competency -->
+        <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+          <h3 class="font-serif-title text-lg font-bold text-slateInk mb-3">一、核心素養「三面九項」在音樂科的對應</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <h4 class="font-bold text-amberAccent mb-1.5">A. 自主行動</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">身心素質與自我精進、系統思考與解決問題、規劃執行與創新應變。<br/><span class="text-slateInk font-medium">→ 自主安排練琴／創作計畫、運用數位工具解決編曲問題。</span></p>
+            </div>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <h4 class="font-bold text-amberAccent mb-1.5">B. 溝通互動</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">符號運用與溝通表達、科技資訊與媒體素養、藝術涵養與美感素養。<br/><span class="text-slateInk font-medium">→ 讀譜與音樂術語溝通、DAW 製作、欣賞並詮釋多元作品。</span></p>
+            </div>
+            <div class="bg-ivory border border-lineWarm rounded-xl p-4">
+              <h4 class="font-bold text-amberAccent mb-1.5">C. 社會參與</h4>
+              <p class="text-xs text-slateMuted leading-relaxed">道德實踐與公民意識、人際關係與團隊合作、多元文化與國際理解。<br/><span class="text-slateInk font-medium">→ 合唱／合奏團隊合作、尊重並理解原民／本土／世界音樂文化。</span></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Learning Performance Comparison Table -->
+        <div class="searchable-card bg-white border border-lineWarm rounded-2xl overflow-hidden shadow-xs">
+          <div class="bg-slateInk text-white px-6 py-3.5">
+            <h3 class="font-serif-title font-bold text-base">二、學習表現三大構面：國中（第四學習階段）vs. 高中（第五學習階段）</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-ivory border-b border-lineWarm text-slateInk">
+                  <th class="px-5 py-3.5 font-semibold w-1/5">構面</th>
+                  <th class="px-5 py-3.5 font-semibold w-2/5">國中（第四學習階段 7–9 年級）</th>
+                  <th class="px-5 py-3.5 font-semibold w-2/5">高中（第五學習階段 10–12 年級）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-lineWarm">
+                <tr>
+                  <td class="px-5 py-4 font-bold text-amberAccent align-top">1. 表現<br/><span class="text-xs font-normal text-slateMuted">歌唱、器樂、創作</span></td>
+                  <td class="px-5 py-4 text-slateMuted align-top">能理解音樂符號並正確演奏/演唱（如直笛、合唱、簡易伴奏）；能運用基礎節奏與和弦進行短樂句即興或創作。</td>
+                  <td class="px-5 py-4 text-slateMuted align-top">能精準掌控音色、力度與風格詮釋；能整合音樂元素與<strong>數位音訊科技（DAW）</strong>進行主題創作、改編或配樂。</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-4 font-bold text-roseAccent align-top">2. 鑑賞<br/><span class="text-xs font-normal text-slateMuted">審美感知、理解、文化</span></td>
+                  <td class="px-5 py-4 text-slateMuted align-top">能辨識常見曲式、樂器音色與音樂元素；認識台灣本土音樂（原民、客家、閩南）與基本世界音樂特色。</td>
+                  <td class="px-5 py-4 text-slateMuted align-top">能深度分析<strong>西洋音樂史時期風格</strong>、當代藝術音樂與流行音樂產業脈絡；能以文字或口語撰寫具論點的音樂鑑賞評論。</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-4 font-bold text-slateInk align-top">3. 實踐<br/><span class="text-xs font-normal text-slateMuted">藝術參與、生活應用</span></td>
+                  <td class="px-5 py-4 text-slateMuted align-top">能主動參與班級/校內音樂展演、尊重表演禮儀，並與表演藝術（如音樂劇、戲劇）進行基礎跨域合作。</td>
+                  <td class="px-5 py-4 text-slateMuted align-top">能策劃小型展演或音樂專題探究、連結社區文化資源，將音樂素養應用於個人生涯規劃與公民文化參與。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Stage Deep Dives -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-3">三、國中階段教學實務重點</h3>
+            <ul class="space-y-2.5 text-sm text-slateMuted">
+              <li class="flex gap-2"><span class="text-amberAccent font-bold">✓</span><span><strong>變聲期（Voice Change）照護：</strong>理解青少年喉部發育特徵，男女生皆會經歷變聲；教學應選擇安全舒適音域、避免喊叫，並提供彈性聲部（如 Cambiata 概念）。</span></li>
+              <li class="flex gap-2"><span class="text-amberAccent font-bold">✓</span><span><strong>課綱整合：</strong>屬於「藝術領域」，與視覺藝術、表演藝術並列，常進行跨科主題統整（如基礎音樂劇製作）。</span></li>
+              <li class="flex gap-2"><span class="text-amberAccent font-bold">✓</span><span><strong>實作重點：</strong>直笛合奏、合唱基礎、簡易和弦伴奏（如烏克麗麗／鍵盤）與節奏創作。</span></li>
+            </ul>
+          </article>
+
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-3">四、高中階段教學實務重點</h3>
+            <ul class="space-y-2.5 text-sm text-slateMuted">
+              <li class="flex gap-2"><span class="text-roseAccent font-bold">✓</span><span><strong>課程彈性：</strong>除部定必修音樂外，各校可開設「加深加廣選修」與「多元選修」（如流行音樂創作、音樂劇賞析、音訊製作、配樂實務）。</span></li>
+              <li class="flex gap-2"><span class="text-roseAccent font-bold">✓</span><span><strong>科技與產業：</strong>強調運用 DAW（如 GarageBand、BandLab、Logic Pro）進行編曲、混音與智慧財產權素養。</span></li>
+              <li class="flex gap-2"><span class="text-roseAccent font-bold">✓</span><span><strong>探究與寫作：</strong>結合專題研究與學習歷程檔案（Portfolio），引導學生從聆聽紀錄發展為具觀點的藝術評論。</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Assessment & Rubric -->
+        <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+          <h3 class="font-serif-title text-lg font-bold text-slateInk mb-2">五、多元評量與 Rubric（評量規準）範例</h3>
+          <p class="text-sm text-slateMuted mb-4">
+            108 課綱強調**形成性評量**（學習過程中的回饋修正）與**總結性評量**並重，避免只用單一紙筆樂理考試評斷學生。以下為「高中 DAW 創意編曲任務」的簡明 Rubric 範例：
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border border-lineWarm rounded-xl overflow-hidden">
+              <thead class="bg-ivory text-slateInk border-b border-lineWarm">
+                <tr>
+                  <th class="p-3 font-semibold">評量向度</th>
+                  <th class="p-3 font-semibold text-emerald-800">精熟（A / 4分）</th>
+                  <th class="p-3 font-semibold text-amber-800">基礎（B / 3分）</th>
+                  <th class="p-3 font-semibold text-rose-800">待加強（C / 1–2分）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-lineWarm text-slateMuted">
+                <tr>
+                  <td class="p-3 font-semibold text-slateInk">結構與音樂性</td>
+                  <td class="p-3">曲式完整（如 A-B-A），和聲進行流暢且富動態層次。</td>
+                  <td class="p-3">具備基本段落架構，但轉場或聲部平衡略顯單調。</td>
+                  <td class="p-3">段落零碎或節拍不穩，缺乏整體音樂邏輯。</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-slateInk">音訊技術運用</td>
+                  <td class="p-3">能熟練運用多種軌道、音量自動化與效果器營造風格。</td>
+                  <td class="p-3">能完成多軌錄音或循環樂段拼貼，基本音量平衡。</td>
+                  <td class="p-3">僅有單一軌道或明顯爆音/剪輯斷裂。</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-slateInk">反思與歷程紀錄</td>
+                  <td class="p-3">能清楚說明創作理念、遇到之困難與修正策略。</td>
+                  <td class="p-3">有記錄創作步驟，但反思深度較為表面。</td>
+                  <td class="p-3">缺乏創作歷程紀錄或說明與作品不符。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- MODULE 5: Exam Prep & Interview -->
+      <section id="sec-exam" class="searchable-section scroll-mt-20 space-y-6">
+        <div class="border-b border-lineWarm pb-4">
+          <p class="text-xs font-bold tracking-widest text-amberAccent uppercase mb-1">Module 05 ‧ Exam & Interview Prep</p>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slateInk">音樂教育系／所 備考與口試攻略</h2>
+          <p class="text-sm text-slateMuted mt-1">搭配檢核清單追蹤進度，並預先演練微教學教案結構與高頻口試題。</p>
+        </div>
+
+        <!-- Interactive Checklist -->
+        <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif-title text-lg font-bold text-slateInk">一、筆試／核心觀念檢核清單</h3>
+              <p class="text-xs text-slateMuted">勾選你已熟讀並能用自己的話舉例說明的項目：</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="checklistProgressText" class="text-sm font-bold text-amberAccent">0 / 8 (0%)</span>
+              <button id="resetChecklistBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg border border-lineWarm text-slateMuted hover:bg-slate-100 transition">重置</button>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-5">
+            <div id="checklistProgressBar" class="h-full bg-amberAccent rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm" id="checklistContainer">
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>能比較 <strong>Reimer 美感教育</strong>與 <strong>Elliott 實踐教育</strong>的五大差異</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>能說明 <strong>Swanwick C(L)A(S)P 模式</strong>中括號的涵義</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>熟記 <strong>Piaget 四階段</strong>與「音樂守恆」概念</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>能詳述 <strong>Gordon Audiation</strong> 與「區辨 vs 推論」學習階段</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>能為 <strong>四大教學法</strong>各自舉出 1 個國高中課堂實例</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>熟悉 <strong>108 課綱</strong>「表現、鑑賞、實踐」三大構面差異</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>了解國中<strong>變聲期教學策略</strong>與高中<strong>多元選修/DAW</strong></span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50/50 cursor-pointer transition">
+              <input type="checkbox" class="study-check mt-1 w-4 h-4 accent-amber-700 rounded" />
+              <span>能區分<strong>量化研究</strong>、<strong>質性研究</strong>與<strong>行動研究（Action Research）</strong></span>
+            </label>
+          </div>
+        </article>
+
+        <!-- Micro-teaching & Research Methods -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-3">二、微教學（Micro-teaching）教案結構模板</h3>
+            <p class="text-xs text-slateMuted mb-3">面試試教通常為 10–15 分鐘，務必掌握清晰的三段式節奏：</p>
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-ivory border-l-4 border-amberAccent">
+                <strong class="text-slateInk">1. 引起動機（約 15%）：</strong>
+                <span class="text-slateMuted text-xs block mt-0.5">連結生活經驗、播放震撼片段、提問或簡短律動，快速聚焦注意力並帶出本節核心問題。</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border-l-4 border-slateInk">
+                <strong class="text-slateInk">2. 發展活動（約 65%）：</strong>
+                <span class="text-slateMuted text-xs block mt-0.5">安排 2–3 個有鷹架的層次活動（例如：聽覺探索 → 身體/演唱實作 → 小組討論或創作），保留學生主動參與時間。</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ivory border-l-4 border-roseAccent">
+                <strong class="text-slateInk">3. 綜合活動與評量（約 20%）：</strong>
+                <span class="text-slateMuted text-xs block mt-0.5">總結核心概念、進行形成性小測/展演回饋，並交代延伸練習或反思提問。</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+            <h3 class="font-serif-title text-lg font-bold text-slateInk mb-3">三、研究方法入門概念（研究所必備）</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-ivory border border-lineWarm">
+                <strong class="text-slateInk block mb-1">量化研究（Quantitative Research）</strong>
+                <p class="text-xs text-slateMuted">透過問卷調查、前測/後測準實驗設計與統計分析（如 t 檢定、ANOVA），驗證教學法是否顯著提升學習成就或動機。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ivory border border-lineWarm">
+                <strong class="text-slateInk block mb-1">質性研究（Qualitative Research）</strong>
+                <p class="text-xs text-slateMuted">透過半結構式訪談、課堂觀察日誌與文件分析，深入探究學習者的主觀經驗、師生互動脈絡與文化意義。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amberSoft/50 border border-amber-200">
+                <strong class="text-amberAccent block mb-1">行動研究（Action Research）</strong>
+                <p class="text-xs text-slateMuted">現場音樂教師最常採用的論文方法！遵循「計畫 → 行動 → 觀察 → 省思」的螺旋循環，直接解決自己課堂上的真實教學難題。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interview FAQ Accordions -->
+        <article class="searchable-card bg-white border border-lineWarm rounded-2xl p-6 shadow-xs">
+          <h3 class="font-serif-title text-lg font-bold text-slateInk mb-4">四、面試／口試高頻問題庫（點擊展開參考答題架構）</h3>
+          <div class="space-y-3">
+            <details class="group border border-lineWarm rounded-xl bg-ivory/40 open:bg-white transition">
+              <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer font-semibold text-sm text-slateInk">
+                <span>Q1. 你的個人音樂教學理念是什麼？它和哪位學者或教學法相近？</span>
+                <svg class="chevron w-4 h-4 text-slateMuted transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 text-xs sm:text-sm text-slateMuted leading-relaxed border-t border-lineWarm/60 pt-3">
+                <strong>答題架構：</strong>先給一句核心立場（例如：「我相信音樂教育應結合『實踐』與『美感』」）→ 連結學者理論（如 Elliott 的 Musicking 強調做中學，或 Gordon 的先聽後譜）→ 舉一個自己過去指導社團、家教或學習音樂的真實小故事佐證。
+              </div>
+            </details>
+
+            <details class="group border border-lineWarm rounded-xl bg-ivory/40 open:bg-white transition">
+              <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer font-semibold text-sm text-slateInk">
+                <span>Q2. 面對班上程度落差極大（差異化教學），或對音樂課沒興趣、低動機的學生，你會怎麼處理？</span>
+                <svg class="chevron w-4 h-4 text-slateMuted transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 text-xs sm:text-sm text-slateMuted leading-relaxed border-t border-lineWarm/60 pt-3">
+                <strong>答題架構：</strong>1. <strong>降低進入門檻（低門檻、高天花板）：</strong>運用奧福頑固伴奏或分層樂譜，讓初學者能打簡單節奏、進階者負責主旋律或即興。2. <strong>連結生活與自主權：</strong>納入學生熟悉的流行樂、遊戲配樂或短影音音效設計，提升內在動機。3. <strong>多元角色：</strong>若不擅長演奏，可擔任音控、節奏設計或團隊評論紀錄員。
+              </div>
+            </details>
+
+            <details class="group border border-lineWarm rounded-xl bg-ivory/40 open:bg-white transition">
+              <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer font-semibold text-sm text-slateInk">
+                <span>Q3. 在「表演導向」與「素養導向」之間，你如何整合古典與流行／音樂劇背景？</span>
+                <svg class="chevron w-4 h-4 text-slateMuted transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 text-xs sm:text-sm text-slateMuted leading-relaxed border-t border-lineWarm/60 pt-3">
+                <strong>答題架構：</strong>強調「不將古典與流行對立」，而是用**跨風格的音樂元素與文化脈絡**串連。例如：比較巴洛克時期的「頑固低音（Ground Bass）」與現代流行音樂的「四和弦循環（I-V-vi-IV）」；或以音樂劇作為橋樑，讓學生同時理解戲劇敘事、聲樂發聲、配樂張力與歷史背景。
+              </div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <!-- MODULE 6: Interactive Quiz -->
+      <section id="sec-quiz" class="searchable-section scroll-mt-20 space-y-6">
+        <div class="border-b border-lineWarm pb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-roseAccent uppercase mb-1">Module 06 ‧ Self-Assessment Quiz</p>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slateInk">互動式自我測驗（精選 10 題）</h2>
+            <p class="text-sm text-slateMuted mt-1">點擊選項後立即顯示對錯與詳解，測驗完畢自動結算總分與複習建議。</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-xl bg-white border border-lineWarm text-sm font-bold text-slateInk shadow-xs">
+              目前得分：<span id="quizScore" class="text-amberAccent">0</span> / 10
+            </span>
+            <button id="resetQuizBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-slateInk hover:bg-slate-800 text-white text-sm font-medium transition">
+              重新測驗
+            </button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="space-y-5"></div>
+
+        <!-- Quiz Summary Card -->
+        <div id="quizSummary" class="hidden rounded-2xl bg-slateInk text-white p-6 sm:p-8 shadow-lg">
+          <h3 class="font-serif-title text-xl font-bold mb-2" id="quizSummaryTitle">測驗完成！</h3>
+          <p class="text-slate-300 text-sm leading-relaxed" id="quizSummaryText"></p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-8 border-t border-lineWarm text-center text-xs text-slateMuted pb-6">
+        <p>音樂教育理論與國高中課綱完全攻略 ‧ 專為備考音樂教育系／所設計</p>
+        <p class="mt-1">建議搭配教育部十二年國教藝術領域課程綱要原文與歷屆考古題同步練習。</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- JavaScript Interactivity -->
+  <script>
+    (function () {
+      // ---------------------------------------------------------
+      // 1. Mobile Navigation Drawer
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+      const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+      const mobileNavLinks = document.querySelectorAll('#mobileNavLinks a');
+
+      function openDrawer() {
+        mobileDrawerOverlay.classList.remove('hidden');
+      }
+      function closeDrawer() {
+        mobileDrawerOverlay.classList.add('hidden');
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+      if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeDrawer);
+      if (mobileDrawerOverlay) {
+        mobileDrawerOverlay.addEventListener('click', (e) => {
+          if (e.target === mobileDrawerOverlay) closeDrawer();
+        });
+      }
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      // ---------------------------------------------------------
+      // 2. Active Navigation Highlight on Scroll
+      // ---------------------------------------------------------
+      const sections = document.querySelectorAll('main section[id]');
+      const allNavLinks = document.querySelectorAll('.nav-link');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              allNavLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+
+      // ---------------------------------------------------------
+      // 3. Global Keyword Search & Filter
+      // ---------------------------------------------------------
+      const searchInputs = document.querySelectorAll('.globalSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchStatus = document.getElementById('searchStatus');
+      const searchableCards = document.querySelectorAll('.searchable-card');
+
+      function performSearch(query) {
+        const q = query.trim().toLowerCase();
+        // Sync both desktop & mobile search inputs
+        searchInputs.forEach((input) => {
+          if (input.value !== query) input.value = query;
+        });
+
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle('hidden', q.length === 0);
+        }
+
+        if (!q) {
+          searchableCards.forEach((card) => card.classList.remove('search-hidden'));
+          if (searchStatus) searchStatus.classList.add('hidden');
+          return;
+        }
+
+        let matchCount = 0;
+        searchableCards.forEach((card) => {
+          const text = card.innerText.toLowerCase();
+          if (text.includes(q)) {
+            card.classList.remove('search-hidden');
+            matchCount++;
+          } else {
+            card.classList.add('search-hidden');
+          }
+        });
+
+        if (searchStatus) {
+          searchStatus.classList.remove('hidden');
+          searchStatus.textContent =
+            matchCount > 0
+              ? `找到 ${matchCount} 個包含「${query}」的內容區塊`
+              : `找不到包含「${query}」的區塊，請嘗試其他關鍵字。`;
+        }
+      }
+
+      searchInputs.forEach((input) => {
+        input.addEventListener('input', (e) => performSearch(e.target.value));
+      });
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => performSearch(''));
+      }
+
+      // ---------------------------------------------------------
+      // 4. Teaching Methods Interactive Filter
+      // ---------------------------------------------------------
+      const methodBtns = document.querySelectorAll('.method-btn');
+      const methodCards = document.querySelectorAll('.method-card');
+
+      methodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          methodBtns.forEach((b) => {
+            b.classList.remove('bg-slateInk', 'text-white');
+            b.classList.add('bg-white', 'border', 'border-lineWarm', 'text-slateInk');
+          });
+          btn.classList.remove('bg-white', 'border', 'border-lineWarm', 'text-slateInk');
+          btn.classList.add('bg-slateInk', 'text-white');
+
+          methodCards.forEach((card) => {
+            const method = card.getAttribute('data-method');
+            if (filter === 'all' || method === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 5. Study Checklist Progress (In-memory state)
+      // ---------------------------------------------------------
+      const checkboxes = document.querySelectorAll('.study-check');
+      const progressBar = document.getElementById('checklistProgressBar');
+      const progressText = document.getElementById('checklistProgressText');
+      const sidebarProgressBar = document.getElementById('sidebarProgressBar');
+      const sidebarProgressText = document.getElementById('sidebarProgressText');
+      const resetChecklistBtn = document.getElementById('resetChecklistBtn');
+
+      function updateChecklistProgress() {
+        const total = checkboxes.length;
+        const checked = Array.from(checkboxes).filter((c) => c.checked).length;
+        const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (progressText) progressText.textContent = `${checked} / ${total} (${pct}%)`;
+        if (sidebarProgressBar) sidebarProgressBar.style.width = `${pct}%`;
+        if (sidebarProgressText) sidebarProgressText.textContent = `${pct}%`;
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateChecklistProgress));
+      if (resetChecklistBtn) {
+        resetChecklistBtn.addEventListener('click', () => {
+          checkboxes.forEach((cb) => (cb.checked = false));
+          updateChecklistProgress();
+        });
+      }
+
+      // ---------------------------------------------------------
+      // 6. Interactive 10-Question Quiz
+      // ---------------------------------------------------------
+      const quizData = [
+        {
+          q: '1. 下列哪位學者提出「實踐音樂教育（Praxial Music Education）」，主張音樂是一種行動（Musicking）？',
+          options: ['Bennett Reimer', 'David Elliott', 'Keith Swanwick', 'Edwin Gordon'],
+          answer: 1,
+          exp: 'David Elliott 在 1995 年出版《Music Matters》提出實踐音樂教育，反對將音樂僅視為靜態作品，強調行動與文化脈絡。'
+        },
+        {
+          q: '2. 在 Keith Swanwick 的 C(L)A(S)P 模式中，加上括號的 (L) 與 (S) 代表什麼意義？',
+          options: [
+            '完全不需要教授的內容',
+            '只適合高中以上學習的進階項目',
+            '輔助與支援直接音樂參與（C、A、P）的參數',
+            '僅限於個別器樂課使用的教材'
+          ],
+          answer: 2,
+          exp: 'Literature（音樂文獻史）與 Skill（技巧）是用來支援核心的創作（C）、聆聽（A）與演奏（P），不應本末倒置。'
+        },
+        {
+          q: '3. 根據 Piaget 的認知發展理論，幾歲的兒童通常開始發展出「音樂守恆概念（Conservation）」？',
+          options: ['感覺動作期（0–2 歲）', '前運思期（2–7 歲）', '具體運思期（7–11 歲）', '形式運思期（11 歲以上）'],
+          answer: 2,
+          exp: '具體運思期（約 7–11 歲）的兒童開始具備守恆概念，能理解移調或速度改變時某些音樂屬性仍然保持不變。'
+        },
+        {
+          q: '4. Bruner 的三種表徵系統中，使用長短線條或圖形譜表示音高起伏與節奏，屬於哪一種表徵？',
+          options: ['動作表徵（Enactive）', '圖像表徵（Iconic）', '符號表徵（Symbolic）', '推論表徵（Inferential）'],
+          answer: 1,
+          exp: '動作表徵＝身體實際操作；圖像表徵＝圖形譜與視覺形象；符號表徵＝正式五線譜與樂理記號。'
+        },
+        {
+          q: '5. Edwin Gordon 的音樂學習理論（MLT）中，核心概念「Audiation」最精確的中文譯義為何？',
+          options: ['絕對音感', '肌肉記憶', '內在聽覺／聽想', '即興創作能力'],
+          answer: 2,
+          exp: 'Audiation 指在物理上沒有聲音時，大腦能「聽見並理解」音樂的意義，強調「先聽、先唱，再看譜、寫譜」。'
+        },
+        {
+          q: '6. 強調運用「語言節奏、身體打擊（Body Percussion）、音條木琴與頑固伴奏（Ostinato）」的教學法是？',
+          options: ['達克羅茲（Dalcroze）', '奧福（Orff）', '柯達伊（Kodály）', '鈴木（Suzuki）'],
+          answer: 1,
+          exp: '奧福教學法回歸「元素性音樂」，結合語言、動作、歌唱與奧福樂器，並大量運用頑固伴奏與即興。'
+        },
+        {
+          q: '7. 柯達伊教學法（Kodály Method）中，特別強調以哪一種唱名法搭配手號與本土民謠進行教學？',
+          options: ['固定唱名法（Fixed Do）', '首調唱名法（Movable Do）', '簡譜數字唱法', '無唱名純模唱'],
+          answer: 1,
+          exp: '柯達伊使用首調唱名法（Movable Do）與柯爾文手號（Curwen Hand Signs），並以本土民謠作為音樂母語。'
+        },
+        {
+          q: '8. 台灣 108 課綱藝術領域的「學習表現」包含哪三大構面？',
+          options: [
+            '技能、知識、情意',
+            '演唱、演奏、作曲',
+            '表現、鑑賞、實踐',
+            '感知、分析、創作'
+          ],
+          answer: 2,
+          exp: '十二年國教藝術領域的學習表現統一劃分為「表現」、「鑑賞」、「實踐」三大構面。'
+        },
+        {
+          q: '9. 關於國中（第四學習階段）音樂教學中的「變聲期（Voice Change）」指導，下列何者最適當？',
+          options: [
+            '要求學生在變聲期暫停所有歌唱活動',
+            '提供安全舒適音域與彈性聲部，避免過度喊叫',
+            '強迫所有男生直接改唱低音譜號最低音域',
+            '僅教導女生歌唱，男生改學樂理筆試'
+          ],
+          answer: 1,
+          exp: '變聲期是正常生理發育，教師應選擇適宜音域並提供彈性聲部（如 Cambiata），以健康發聲引導學生度過變聲期。'
+        },
+        {
+          q: '10. 在職音樂教師想直接解決自己課堂上的低動機問題，並遵循「計畫→行動→觀察→省思」循環進行論文研究，最適合採用哪種方法？',
+          options: ['實驗法', '行動研究（Action Research）', '歷史研究法', '純文獻回顧'],
+          answer: 1,
+          exp: '行動研究（Action Research）是教學現場實務工作者改善教學品質最常採用的螺旋式研究方法。'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizScoreEl = document.getElementById('quizScore');
+      const resetQuizBtn = document.getElementById('resetQuizBtn');
+      const quizSummary = document.getElementById('quizSummary');
+      const quizSummaryTitle = document.getElementById('quizSummaryTitle');
+      const quizSummaryText = document.getElementById('quizSummaryText');
+
+      let answeredCount = 0;
+      let score = 0;
+
+      function renderQuiz() {
+        answeredCount = 0;
+        score = 0;
+        if (quizScoreEl) quizScoreEl.textContent = '0';
+        if (quizSummary) quizSummary.classList.add('hidden');
+        if (!quizContainer) return;
+
+        quizContainer.innerHTML = '';
+        quizData.forEach((item, qIdx) => {
+          const card = document.createElement('article');
+          card.className = 'bg-white border border-lineWarm rounded-2xl p-5 sm:p-6 shadow-xs';
+
+          const qTitle = document.createElement('h3');
+          qTitle.className = 'font-semibold text-slateInk text-sm sm:text-base mb-4';
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optionsGrid = document.createElement('div');
+          optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+          const feedbackBox = document.createElement('div');
+          feedbackBox.className = 'hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed';
+
+          let isAnswered = false;
+
+          item.options.forEach((optText, oIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className =
+              'text-left px-4 py-3 rounded-xl border border-lineWarm bg-ivory/60 hover:bg-amber-50 hover:border-amber-300 text-sm text-slateInk transition';
+            btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+
+            btn.addEventListener('click', () => {
+              if (isAnswered) return;
+              isAnswered = true;
+              answeredCount++;
+
+              const allBtns = optionsGrid.querySelectorAll('button');
+              allBtns.forEach((b, i) => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-amber-50', 'hover:border-amber-300');
+                if (i === item.answer) {
+                  b.classList.remove('bg-ivory/60', 'border-lineWarm');
+                  b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+                }
+              });
+
+              if (oIdx === item.answer) {
+                score++;
+                if (quizScoreEl) quizScoreEl.textContent = String(score);
+                feedbackBox.className =
+                  'mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                feedbackBox.innerHTML = `<strong>答對了！</strong> ${item.exp}`;
+              } else {
+                btn.classList.remove('bg-ivory/60', 'border-lineWarm');
+                btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+                feedbackBox.className =
+                  'mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                feedbackBox.innerHTML = `<strong>答錯囉！正確答案是 ${String.fromCharCode(65 + item.answer)}。</strong> ${item.exp}`;
+              }
+
+              feedbackBox.classList.remove('hidden');
+
+              if (answeredCount === quizData.length) {
+                showQuizSummary();
+              }
+            });
+
+            optionsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optionsGrid);
+          card.appendChild(feedbackBox);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      function showQuizSummary() {
+        if (!quizSummary) return;
+        quizSummary.classList.remove('hidden');
+        if (score >= 9) {
+          quizSummaryTitle.textContent = `太強了！總分 ${score} / 10 分（精熟等級）`;
+          quizSummaryText.textContent =
+            '你已經非常紮實地掌握音樂教育哲學、心理學、四大教學法與 108 課綱！建議接下來加強申論題架構與口試實戰舉例。';
+        } else if (score >= 7) {
+          quizSummaryTitle.textContent = `表現不錯！總分 ${score} / 10 分（基礎穩固）`;
+          quizSummaryText.textContent =
+            '核心觀念大致到位，建議針對答錯的題目回到上方對應章節快速複習，特別留意學者名詞與比較表格。';
+        } else {
+          quizSummaryTitle.textContent = `加油！總分 ${score} / 10 分（建議重點複習）`;
+          quizSummaryText.textContent =
+            '建議先搭配左側搜尋列與第 05 章的複習檢核清單，重新整理四大教學法、Gordon MLT 與 108 課綱三大構面後再挑戰一次！';
+        }
+        quizSummary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      if (resetQuizBtn) resetQuizBtn.addEventListener('click', renderQuiz);
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
